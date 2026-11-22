@@ -2,10 +2,6 @@ hl.config({
 	general = {
 		gaps_in = 5,
 		gaps_out = { top = 5, left = 10, right = 8, bottom = 10 },
-		col = {
-			active_border = "rgba(606060aa)",
-			inactive_border = "rgba(404040aa)",
-		},
 		border_size = 0,
 		layout = "dwindle",
 		resize_on_border = true,
@@ -34,16 +30,6 @@ hl.config({
 			variant = "haze",
 			special = false,
 
-			acrylic = {
-				aberration = 0.05,
-				bulb = 8,
-				clarity = 0.1,
-				refraction = 48,
-				tint = "0x14EEF5FF",
-			},
-			aurora = {
-				intensity = 1,
-			},
 			haze = {
 				intensity = 0.5,
 				iridescence = 0.8,
