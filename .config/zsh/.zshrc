@@ -14,20 +14,9 @@ setopt HIST_FIND_NO_DUPS
 setopt NOBEEP
 setopt NUMERIC_GLOB_SORT
 
-# Completion
-autoload -Uz compinit
-compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
-
-zstyle ':completion:*' menu select
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
-
-# Set up fzf key bindings and fuzzy completion
-source <(fzf --zsh)
+source "$ZDOTDIR/completion.zsh" # It must be the very first
 
 source "$ZDOTDIR/aliases.zsh"
 source "$ZDOTDIR/bindings.zsh"
 source "$ZDOTDIR/fzf.zsh"
 source "$ZDOTDIR/prompt.zsh"
-
-# bun completions
-[ -s "/home/inqlog/.bun/_bun" ] && source "/home/inqlog/.bun/_bun"

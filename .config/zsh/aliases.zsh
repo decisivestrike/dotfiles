@@ -1,3 +1,15 @@
+# Bat
+alias cat='bat -p --theme=kanagawa'
+
+# Eza
+alias ls='eza --icons=always'
+alias l='eza -lh --icons=always --git'
+alias la='eza -ah --icons=always --git'
+alias lla='eza -lah --icons=always --git'
+alias tree='eza --icons=always --tree'
+
+compdef eza=ls
+
 # Git
 alias gaa='git add --all'
 alias gst='git status'
@@ -11,20 +23,18 @@ alias grf='git reflog'
 alias gloga='git log --oneline --decorate --graph --all'
 
 # Herdr
-alias hsa='herdr session attach'
 alias hsl='herdr session list'
+alias hsa='herdr session attach'
+alias hss='herdr session stop'
+alias hsd='herdr session delete'
 
-# Better ls
-alias ls='eza --icons=always'
-alias l='eza -lh --icons=always --git'
-alias la='eza -ah --icons=always --git'
-alias lla='eza -lah --icons=always --git'
-alias lt='eza --icons=always --tree'
-
-compdef eza=ls
-
-# Core utils
+# Ripgrep
 alias grep='rg --color=auto'
+
+# Zoxide
+alias cd='z'
+
+# Other
 alias diff='diff --color=auto'
 alias df='df -h'
 

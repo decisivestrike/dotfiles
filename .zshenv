@@ -14,7 +14,7 @@ export VISUAL="helix"
 
 # Pager
 if command -v bat >/dev/null 2>&1; then
-  export MANPAGER="bat -l man -p"
+  export MANPAGER="bat -l man -p --theme=kanagawa"
 fi
 
 # Bun
