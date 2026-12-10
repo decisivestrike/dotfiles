@@ -178,6 +178,7 @@
       ]
     }
   },
+  "evenBetterToml.formatter.reorderKeys": true,
   "explorer.confirmDelete": false,
   "explorer.confirmDragAndDrop": false,
   "explorer.confirmPasteNative": false,
@@ -188,6 +189,9 @@
     "config": "shellscript"
   },
   "files.autoSave": "onFocusChange",
+  "files.exclude": {
+    "**/__pycache__": true
+  },
   "git.confirmSync": false,
   "git.openRepositoryInParentFolders": "never",
   "glsl-analyzer.path": "/home/inqlog/.config/Code/User/globalStorage/nolanderc.glsl-analyzer/glsl_analyzer_install/bin/glsl_analyzer",
@@ -229,12 +233,10 @@
   "oxc.requireConfig": true,
   "prettify-ts.maxCharacters": 200,
   "prettify-ts.maxProperties": 100,
-  "python.analysis.typeCheckingMode": "standard",
   "python.createEnvironment.trigger": "off",
   "python.defaultInterpreterPath": "/sbin/python3.14",
-  "python.languageServer": "Pylance",
+  "python.languageServer": "None",
   "redhat.telemetry.enabled": false,
-  "ruff.nativeServer": "on",
   "rust-analyzer.inlayHints.chainingHints.enable": false,
   "rust-analyzer.inlayHints.closingBraceHints.enable": false,
   "rust-analyzer.inlayHints.parameterHints.enable": false,
