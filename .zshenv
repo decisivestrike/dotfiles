@@ -17,6 +17,9 @@ if command -v bat >/dev/null 2>&1; then
   export MANPAGER="bat -l man -p --theme=kanagawa"
 fi
 
+# Opencode
+export OPENCODE_DISABLE_FREE_MODELS=1
+
 # Bun
 export BUN_INSTALL="$HOME/.bun"
 
