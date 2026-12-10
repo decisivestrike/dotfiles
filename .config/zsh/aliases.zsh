@@ -22,6 +22,10 @@ alias gcp='git cherry-pick'
 alias grf='git reflog'
 alias gloga='git log --oneline --decorate --graph --all'
 
+alias gsmu='git submodule update --init --recursive'
+alias gsms='git submodule status'
+alias gsma='git submodule add'
+
 # Herdr
 alias hsl='herdr session list'
 alias hsa='herdr session attach'
@@ -44,6 +48,7 @@ alias hx='helix'
 alias matrix="tmatrix --background=default -s 60 --fall-speed=0.1,0.2 --title='D E C I S I V E S T R I K E'"
 alias pipes='pipes.sh'
 alias bonsai='cbonsai'
+alias markitdown="$HOME/code/builds/markitdown/.venv/bin/markitdown"
 
 # Commands
 alias update-grub='sudo grub-mkconfig -o /boot/grub/grub.cfg'
