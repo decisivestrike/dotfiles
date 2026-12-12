@@ -116,56 +116,126 @@ bind(
 
 --- Moves focus
 ---@param direction string
----@return HL.Dispatcher
 local function move_focus(direction)
 	local active = hl.get_active_window()
 
 	if active == nil then
 		if direction == "left" then
-			return focus({ workspace = "r-1" })
+			dispatch(focus({ workspace = "r-1" }))
 		elseif direction == "right" then
-			return focus({ workspace = "r+1" })
+			dispatch(focus({ workspace = "r+1" }))
 		end
 
-		return hl.dsp.no_op()
-	end
+	else
+		local before = active.address
+		dispatch(focus({ direction = direction }))
+		local after = hl.get_active_window()
 
-	local before = active.address
-
-	dispatch(focus({ direction = direction }))
-
-	local after = hl.get_active_window()
-
-	if after ~= nil and after.address == before then
-		if direction == "left" then
-			return focus({ workspace = "r-1" })
-		elseif direction == "right" then
-			return focus({ workspace = "r+1" })
+		if after ~= nil and after.address == before then
+			if direction == "left" then
+				dispatch(focus({ workspace = "r-1" }))
+			elseif direction == "right" then
+				dispatch(focus({ workspace = "r+1" }))
+			end
 		end
 	end
-
-	return hl.dsp.no_op()
 end
 
-bind(main_mod .. " + H", move_focus("left"), { description = "Focus left" })
-bind(main_mod .. " + J", move_focus("down"), { description = "Focus down" })
-bind(main_mod .. " + K", move_focus("up"), { description = "Focus up" })
-bind(main_mod .. " + L", move_focus("right"), { description = "Focus right" })
+bind(main_mod .. " + H", function()
+	move_focus("left")
+end, { description = "Focus left" })
+bind(main_mod .. " + J", function()
+	move_focus("down")
+end, { description = "Focus down" })
+bind(main_mod .. " + K", function()
+	move_focus("up")
+end, { description = "Focus up" })
+bind(main_mod .. " + L", function()
+	move_focus("right")
+end, { description = "Focus right" })
 
 -- Move windows ----------------------------------------------------------------
 
-bind(main_mod .. " + SHIFT + H", window.swap({ direction = "left" }), {
-	description = "Swap window left",
-})
-bind(main_mod .. " + SHIFT + J", window.swap({ direction = "down" }), {
-	description = "Swap window down",
-})
-bind(main_mod .. " + SHIFT + K", window.swap({ direction = "up" }), {
-	description = "Swap window up",
-})
-bind(main_mod .. " + SHIFT + L", window.swap({ direction = "right" }), {
-	description = "Swap window right",
-})
+local function move_to_next_workspace_start()
+	local wins = hl.get_windows({ workspace = "r+1" })
+
+	if #wins == 0 then
+		dispatch(window.move({ workspace = "r+1" }))
+		return
+	end
+
+	local leftmost = wins[1]
+	for _, w in ipairs(wins) do
+		if w.at.x < leftmost.at.x then
+			leftmost = w
+		end
+	end
+
+	dispatch(window.move({ workspace = "r+1" }))
+	dispatch(window.swap({ target = leftmost }))
+end
+
+local function move_to_prev_workspace_end()
+	local wins = hl.get_windows({ workspace = "r-1" })
+
+	if #wins == 0 then
+		dispatch(window.move({ workspace = "r-1" }))
+		return
+	end
+
+	local rightmost = wins[1]
+	for _, w in ipairs(wins) do
+		if w.at.x > rightmost.at.x then
+			rightmost = w
+		end
+	end
+
+	dispatch(window.move({ workspace = "r-1" }))
+	dispatch(window.swap({ target = rightmost }))
+end
+
+--- Swaps window with neighbor; if none on left/right, moves to adjacent workspace
+---@param direction string
+local function swap_window(direction)
+	local initial = hl.get_active_window()
+
+	if initial ~= nil then
+		local initial_pos = initial.at
+
+		dispatch(window.swap({ direction = direction }))
+		local after = hl.get_active_window()
+
+		if after == nil then
+			return
+		end
+
+		local after_pos = after.at
+
+		local swapped = after.address == initial.address
+			and (after_pos.x ~= initial_pos.x or after_pos.y ~= initial_pos.y)
+
+		if not swapped then
+			if direction == "left" then
+				move_to_prev_workspace_end()
+			elseif direction == "right" then
+				move_to_next_workspace_start()
+			end
+		end
+	end
+end
+
+bind(main_mod .. " + SHIFT + H", function()
+	swap_window("left")
+end, { description = "Swap window left" })
+bind(main_mod .. " + SHIFT + J", function()
+	swap_window("down")
+end, { description = "Swap window down" })
+bind(main_mod .. " + SHIFT + K", function()
+	swap_window("up")
+end, { description = "Swap window up" })
+bind(main_mod .. " + SHIFT + L", function()
+	swap_window("right")
+end, { description = "Swap window right" })
 
 -- Resize ----------------------------------------------------------------------
 
@@ -277,12 +347,11 @@ bind(
 )
 
 -- System / media --------------------------------------------------------------
+local game_mode = false
 
 bind(main_mod .. " + F1", function()
-	local game_mode = (hl.get_config("animations.enabled") == false)
-
 	if game_mode then
-		hl.exec_cmd("hyprctl reload")
+		hl.dispatch(hl.dsp.reload_config())
 		return
 	end
 
@@ -304,6 +373,8 @@ bind(main_mod .. " + F1", function()
 			rounding = 0,
 		},
 	})
+
+	game_mode = true
 end, { description = "Toggle Gamemode" })
 
 -- Laptop multimedia keys for volume
