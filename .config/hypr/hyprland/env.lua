@@ -15,3 +15,5 @@ env("QT_STYLE_OVERRIDE", "kvantum")
 
 env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
 env("GDK_BACKEND", "wayland")
+env("SDL_VIDEODRIVER", "wayland")
+env("CLUTTER_BACKEND", "wayland")
