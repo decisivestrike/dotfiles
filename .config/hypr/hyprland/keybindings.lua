@@ -157,27 +157,37 @@ end, { description = "Focus right" })
 -- Move windows ----------------------------------------------------------------
 
 local function move_to_next_workspace_start()
-	local wins = hl.get_windows({ workspace = "r+1" })
+	dispatch(window.move({ workspace = "r+1" }))
 
-	if #wins == 0 then
-		dispatch(window.move({ workspace = "r+1" }))
+	local active = hl.get_active_window()
+
+	if active == nil then
 		return
 	end
 
-	dispatch(window.move({ workspace = "r+1" }))
-	dispatch(window.swap({ target = wins[1] }))
+	local windows = hl.get_windows({ workspace = active.workspace })
+	local first = windows[1]
+
+	if active ~= nil and first.address ~= active.address then
+		dispatch(window.swap({ target = first }))
+	end
 end
 
 local function move_to_prev_workspace_end()
-	local wins = hl.get_windows({ workspace = "r-1" })
+	dispatch(window.move({ workspace = "r-1" }))
 
-	if #wins == 0 then
-		dispatch(window.move({ workspace = "r-1" }))
+	local active = hl.get_active_window()
+
+	if active == nil then
 		return
 	end
 
-	dispatch(window.move({ workspace = "r-1" }))
-	dispatch(window.swap({ target = wins[#wins] }))
+	local windows = hl.get_windows({ workspace = active.workspace })
+	local last = windows[#windows]
+
+	if active ~= nil and last.address ~= active.address then
+		dispatch(window.swap({ target = last }))
+	end
 end
 
 --- Swaps window with neighbor; if none on left/right, moves to adjacent workspace
