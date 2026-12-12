@@ -66,8 +66,8 @@ bind(main_mod .. " + D", hl.dsp.layout("togglesplit"), {
 })
 
 bind(main_mod .. " + Tab", function()
-	hl.dispatch(hl.dsp.window.cycle_next())
-	hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
+	dispatch(hl.dsp.window.cycle_next())
+	dispatch(hl.dsp.window.alter_zorder({ mode = "top" }))
 end, { description = "Switch between windows in a workspace" })
 
 -- Applications ----------------------------------------------------------------
@@ -177,7 +177,7 @@ local function move_to_prev_workspace_end()
 	end
 
 	dispatch(window.move({ workspace = "r-1" }))
-	dispatch(window.swap({ target = wins[1] }))
+	dispatch(window.swap({ target = wins[#wins] }))
 end
 
 --- Swaps window with neighbor; if none on left/right, moves to adjacent workspace
@@ -340,7 +340,7 @@ local game_mode = false
 
 bind(main_mod .. " + F1", function()
 	if game_mode then
-		hl.dispatch(hl.dsp.reload_config())
+		dispatch(hl.dsp.reload_config())
 		return
 	end
 
