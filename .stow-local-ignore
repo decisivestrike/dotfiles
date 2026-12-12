@@ -5,3 +5,4 @@
 .*\.md
 .*\.png
 .gitignore
+stylua.toml
