@@ -164,15 +164,8 @@ local function move_to_next_workspace_start()
 		return
 	end
 
-	local leftmost = wins[1]
-	for _, w in ipairs(wins) do
-		if w.at.x < leftmost.at.x then
-			leftmost = w
-		end
-	end
-
 	dispatch(window.move({ workspace = "r+1" }))
-	dispatch(window.swap({ target = leftmost }))
+	dispatch(window.swap({ target = wins[1] }))
 end
 
 local function move_to_prev_workspace_end()
@@ -183,15 +176,8 @@ local function move_to_prev_workspace_end()
 		return
 	end
 
-	local rightmost = wins[1]
-	for _, w in ipairs(wins) do
-		if w.at.x > rightmost.at.x then
-			rightmost = w
-		end
-	end
-
 	dispatch(window.move({ workspace = "r-1" }))
-	dispatch(window.swap({ target = rightmost }))
+	dispatch(window.swap({ target = wins[1] }))
 end
 
 --- Swaps window with neighbor; if none on left/right, moves to adjacent workspace
@@ -199,29 +185,32 @@ end
 local function swap_window(direction)
 	local initial = hl.get_active_window()
 
-	if initial ~= nil then
-		local initial_pos = initial.at
+	if initial == nil then
+		return
+	end
 
-		dispatch(window.swap({ direction = direction }))
-		local after = hl.get_active_window()
+	local initial_pos = initial.at
 
-		if after == nil then
-			return
-		end
+	dispatch(window.swap({ direction = direction }))
+	local after = hl.get_active_window()
 
-		local after_pos = after.at
+	if after == nil then
+		return
+	end
 
-		local swapped = after.address == initial.address
-			and (after_pos.x ~= initial_pos.x or after_pos.y ~= initial_pos.y)
+	local after_pos = after.at
 
-		if not swapped then
-			if direction == "left" then
-				move_to_prev_workspace_end()
-			elseif direction == "right" then
-				move_to_next_workspace_start()
-			end
+	local swapped = after.address == initial.address
+		and (after_pos.x ~= initial_pos.x or after_pos.y ~= initial_pos.y)
+
+	if not swapped then
+		if direction == "left" then
+			move_to_prev_workspace_end()
+		elseif direction == "right" then
+			move_to_next_workspace_start()
 		end
 	end
+
 end
 
 bind(main_mod .. " + SHIFT + H", function()
