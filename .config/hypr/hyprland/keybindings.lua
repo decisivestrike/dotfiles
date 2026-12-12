@@ -19,7 +19,8 @@ local main_mod = "SUPER"
 ---@return HL.Dispatcher
 local function notify(message, timeout)
 	timeout = timeout or 2000
-	return hl.dsp.exec_raw(string.format("notify-send -t %d %q", timeout, message))
+	local cmd = string.format("notify-send -t %d %q", timeout, message)
+	return hl.dsp.exec_raw(cmd)
 end
 
 -- Window management -----------------------------------------------------------
@@ -58,7 +59,11 @@ bind(main_mod .. " + V", function()
 	end
 end, { description = "Toggle floating" })
 
-bind(main_mod .. " + P", window.pseudo(), { description = "Toggle pseudo-tile" })
+bind(
+	main_mod .. " + P",
+	window.pseudo(),
+	{ description = "Toggle pseudo-tile" }
+)
 
 -- dwindle only
 bind(main_mod .. " + D", hl.dsp.layout("togglesplit"), {
@@ -74,7 +79,7 @@ end, { description = "Switch between windows in a workspace" })
 
 bind(
 	main_mod .. " + RETURN",
-	hl.dsp.exec_raw("~/.chameleon/bin/chameleon-launcher -t"),
+	hl.dsp.exec_raw("chameleon-launcher -t"),
 	{ description = "Open launcher" }
 )
 
@@ -89,7 +94,7 @@ bind(
 )
 
 bind(
-	main_mod .. " + SHIFT + P",
+	main_mod .. " + ALT + P",
 	hl.dsp.exec_cmd(color_picker),
 	{ description = "Pick a color" }
 )
@@ -108,11 +113,22 @@ bind(
 
 bind(
 	"SHIFT + Print",
-	hl.dsp.exec_cmd('grim -g "$(slurp -w 1 -c 000000ff -b 00000080)" - | wl-copy'),
+	hl.dsp.exec_cmd(
+		'grim -g "$(slurp -w 1 -c 000000ff -b 00000080)" - | wl-copy'
+	),
 	{ description = "Screenshot: region" }
 )
 
 -- Focus -----------------------------------------------------------------------
+
+---@param direction string
+local function focus_workspace(direction)
+	if direction == "left" then
+		dispatch(focus({ workspace = "r-1" }))
+	elseif direction == "right" then
+		dispatch(focus({ workspace = "r+1" }))
+	end
+end
 
 --- Moves focus
 ---@param direction string
@@ -120,39 +136,38 @@ local function move_focus(direction)
 	local active = hl.get_active_window()
 
 	if active == nil then
-		if direction == "left" then
-			dispatch(focus({ workspace = "r-1" }))
-		elseif direction == "right" then
-			dispatch(focus({ workspace = "r+1" }))
-		end
-
+		focus_workspace(direction)
 	else
 		local before = active.address
 		dispatch(focus({ direction = direction }))
 		local after = hl.get_active_window()
 
 		if after ~= nil and after.address == before then
-			if direction == "left" then
-				dispatch(focus({ workspace = "r-1" }))
-			elseif direction == "right" then
-				dispatch(focus({ workspace = "r+1" }))
-			end
+			focus_workspace(direction)
 		end
 	end
 end
 
-bind(main_mod .. " + H", function()
-	move_focus("left")
-end, { description = "Focus left" })
-bind(main_mod .. " + J", function()
-	move_focus("down")
-end, { description = "Focus down" })
-bind(main_mod .. " + K", function()
-	move_focus("up")
-end, { description = "Focus up" })
-bind(main_mod .. " + L", function()
-	move_focus("right")
-end, { description = "Focus right" })
+bind(
+	main_mod .. " + H",
+	function() move_focus("left") end,
+	{ description = "Focus left" }
+)
+bind(
+	main_mod .. " + J",
+	function() move_focus("down") end,
+	{ description = "Focus down" }
+)
+bind(
+	main_mod .. " + K",
+	function() move_focus("up") end,
+	{ description = "Focus up" }
+)
+bind(
+	main_mod .. " + L",
+	function() move_focus("right") end,
+	{ description = "Focus right" }
+)
 
 -- Move windows ----------------------------------------------------------------
 
@@ -160,10 +175,7 @@ local function move_to_next_workspace_start()
 	dispatch(window.move({ workspace = "r+1" }))
 
 	local active = hl.get_active_window()
-
-	if active == nil then
-		return
-	end
+	if active == nil then return end
 
 	local windows = hl.get_windows({ workspace = active.workspace })
 	local first = windows[1]
@@ -177,10 +189,7 @@ local function move_to_prev_workspace_end()
 	dispatch(window.move({ workspace = "r-1" }))
 
 	local active = hl.get_active_window()
-
-	if active == nil then
-		return
-	end
+	if active == nil then return end
 
 	local windows = hl.get_windows({ workspace = active.workspace })
 	local last = windows[#windows]
@@ -195,18 +204,14 @@ end
 local function swap_window(direction)
 	local initial = hl.get_active_window()
 
-	if initial == nil then
-		return
-	end
+	if initial == nil then return end
 
 	local initial_pos = initial.at
 
 	dispatch(window.swap({ direction = direction }))
 	local after = hl.get_active_window()
 
-	if after == nil then
-		return
-	end
+	if after == nil then return end
 
 	local after_pos = after.at
 
@@ -220,21 +225,28 @@ local function swap_window(direction)
 			move_to_next_workspace_start()
 		end
 	end
-
 end
 
-bind(main_mod .. " + SHIFT + H", function()
-	swap_window("left")
-end, { description = "Swap window left" })
-bind(main_mod .. " + SHIFT + J", function()
-	swap_window("down")
-end, { description = "Swap window down" })
-bind(main_mod .. " + SHIFT + K", function()
-	swap_window("up")
-end, { description = "Swap window up" })
-bind(main_mod .. " + SHIFT + L", function()
-	swap_window("right")
-end, { description = "Swap window right" })
+bind(
+	main_mod .. " + SHIFT + H",
+	function() swap_window("left") end,
+	{ description = "Swap window left" }
+)
+bind(
+	main_mod .. " + SHIFT + J",
+	function() swap_window("down") end,
+	{ description = "Swap window down" }
+)
+bind(
+	main_mod .. " + SHIFT + K",
+	function() swap_window("up") end,
+	{ description = "Swap window up" }
+)
+bind(
+	main_mod .. " + SHIFT + L",
+	function() swap_window("right") end,
+	{ description = "Swap window right" }
+)
 
 -- Resize ----------------------------------------------------------------------
 
@@ -326,9 +338,7 @@ bind(
 	hl.dsp.pass({
 		window = "class:^(com\\.obsproject\\.Studio)$",
 	}),
-	{
-		description = "Start/Stop Recording",
-	}
+	{ description = "Start/Stop Recording" }
 )
 
 bind(
