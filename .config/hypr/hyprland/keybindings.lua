@@ -46,13 +46,13 @@ end, { description = "Toggle floating" })
 
 -- Layout
 bind(main_mod .. " + P", window.pseudo())
-bind(main_mod .. " + J", hl.dsp.layout("togglesplit"), {
+bind(main_mod .. " + D", hl.dsp.layout("togglesplit"), {
 	description = "Toggle split",
 }) -- dwindle only
 
 -- Utils
 bind(main_mod .. "+ SHIFT + P", hl.dsp.exec_cmd(color_picker))
-bind(main_mod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+bind(main_mod .. "+ SHIFT + L", hl.dsp.exec_cmd("hyprlock"))
 bind(main_mod .. " + E", hl.dsp.exec_cmd(file_manager))
 bind(main_mod .. " + T", hl.dsp.exec_cmd(terminal))
 
@@ -83,7 +83,7 @@ hl.bind(main_mod .. " + F1", function()
 			rounding = 0,
 		},
 	})
-end, { description = "Gamemode" })
+end, { description = "Toggle Gamemode" })
 
 -- Pass
 bind(
@@ -118,30 +118,63 @@ bind(
 	hl.dsp.exec_cmd('grim -g "$(slurp -w 1 -c 000000ff -b 00000080)" - | wl-copy')
 )
 
+--- Moves focus
+---@param direction string
+---@return HL.Dispatcher
+local function move_focus(direction)
+	local active = hl.get_active_window()
+
+	if active == nil then
+		if direction == "left" then
+			return focus({ workspace = "r-1" })
+		elseif direction == "right" then
+			return focus({ workspace = "r+1" })
+		end
+
+		return hl.dsp.no_op()
+	end
+
+	local before = active.address
+
+	dispatch(focus({ direction = direction }))
+
+	local after = hl.get_active_window()
+
+	if after ~= nil and after.address == before then
+		if direction == "left" then
+			return focus({ workspace = "r-1" })
+		elseif direction == "right" then
+			return focus({ workspace = "r+1" })
+		end
+	end
+
+	return hl.dsp.no_op()
+end
+
 -- Move focus
-bind(main_mod .. " + left", focus({ direction = "left" }))
-bind(main_mod .. " + right", focus({ direction = "right" }))
-bind(main_mod .. " + up", focus({ direction = "up" }))
-bind(main_mod .. " + down", focus({ direction = "down" }))
+bind(main_mod .. " + H", move_focus("left"))
+bind(main_mod .. " + J", move_focus("down"))
+bind(main_mod .. " + K", move_focus("up"))
+bind(main_mod .. " + L", move_focus("right"))
 
 -- Swap window
-bind(main_mod .. "+ SHIFT + left", window.swap({ direction = "left" }))
-bind(main_mod .. "+ SHIFT + right", window.swap({ direction = "right" }))
-bind(main_mod .. "+ SHIFT + up", window.swap({ direction = "up" }))
-bind(main_mod .. "+ SHIFT + down", window.swap({ direction = "down" }))
+bind(main_mod .. "+ SHIFT + H", window.swap({ direction = "left" }))
+bind(main_mod .. "+ SHIFT + J", window.swap({ direction = "down" }))
+bind(main_mod .. "+ SHIFT + K", window.swap({ direction = "up" }))
+bind(main_mod .. "+ SHIFT + L", window.swap({ direction = "right" }))
 
 --- Resizes window
 ---@param x number
 ---@param y number
 ---@return HL.Dispatcher
-local function resize(x, y)
+local function resize_relative(x, y)
 	return window.resize({ x = x, y = y, relative = true })
 end
 
-bind(main_mod .. "+ CTRL + left", resize(-24, 0), { repeating = true })
-bind(main_mod .. "+ CTRL + right", resize(24, 0), { repeating = true })
-bind(main_mod .. "+ CTRL + up", resize(0, -24), { repeating = true })
-bind(main_mod .. "+ CTRL + down", resize(0, 24), { repeating = true })
+bind(main_mod .. "+ CTRL + H", resize_relative(-24, 0), { repeating = true })
+bind(main_mod .. "+ CTRL + J", resize_relative(0, 24), { repeating = true })
+bind(main_mod .. "+ CTRL + K", resize_relative(0, -24), { repeating = true })
+bind(main_mod .. "+ CTRL + L", resize_relative(24, 0), { repeating = true })
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -159,11 +192,7 @@ bind(main_mod .. "+ PAGE_UP", window.move({ workspace = "r+1", follow = false })
 bind(main_mod .. " + S", hl.dsp.workspace.toggle_special("magic"))
 bind(main_mod .. " + SHIFT + S", window.move({ workspace = "special:magic" }))
 
--- Scroll through existing workspaces with mainMod + scroll
--- bind(main_mod .. " + mouse_down", focus({ workspace = "r-1" }))
--- bind(main_mod .. " + mouse_up", focus({ workspace = "r+1" }))
-
--- Scroll through existing workspaces with mainMod + scroll
+-- Scroll through workspaces
 bind(main_mod .. " + mouse_left", focus({ workspace = "r-1" }))
 bind(main_mod .. " + mouse_right", focus({ workspace = "r+1" }))
 

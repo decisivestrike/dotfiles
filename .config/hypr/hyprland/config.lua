@@ -6,6 +6,7 @@ hl.config({
 		layout = "dwindle",
 		resize_on_border = true,
 		extend_border_grab_area = 15,
+		no_focus_fallback = true,
 		allow_tearing = false,
 	},
 	decoration = {
@@ -44,7 +45,7 @@ hl.config({
 			scale = 1.0,
 		},
 		motion_blur = {
-			enabled = true,
+			enabled = false,
 			samples = 7,
 		},
 		wobble = {
