@@ -83,10 +83,16 @@ hl.config({
 	xwayland = {
 		force_zero_scaling = true,
 	},
-	cursor = {},
+	ecosystem = {
+		no_donation_nag = true,
+		no_update_news = true,
+	},
+	cursor = {
+		no_warps = true,
+	},
 	-- Layouts
 	dwindle = {
-		force_split = 0,
+		force_split = 2,
 		preserve_split = true,
 	},
 })

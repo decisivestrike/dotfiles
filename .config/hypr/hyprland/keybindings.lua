@@ -172,51 +172,41 @@ bind(
 -- Move windows ----------------------------------------------------------------
 
 local function move_to_next_workspace_start()
+	hl.config({
+		dwindle = {
+			force_split = 1,
+		},
+	})
+
 	dispatch(window.move({ workspace = "r+1" }))
 
-	local active = hl.get_active_window()
-	if active == nil then return end
-
-	local windows = hl.get_windows({ workspace = active.workspace })
-	local first = windows[1]
-
-	if active ~= nil and first.address ~= active.address then
-		dispatch(window.swap({ target = first }))
-	end
+	hl.config({
+		dwindle = {
+			force_split = 2,
+		},
+	})
 end
 
 local function move_to_prev_workspace_end()
+	-- must be force_split = 2
 	dispatch(window.move({ workspace = "r-1" }))
-
-	local active = hl.get_active_window()
-	if active == nil then return end
-
-	local windows = hl.get_windows({ workspace = active.workspace })
-	local last = windows[#windows]
-
-	if active ~= nil and last.address ~= active.address then
-		dispatch(window.swap({ target = last }))
-	end
 end
 
 --- Swaps window with neighbor; if none on left/right, moves to adjacent workspace
 ---@param direction string
 local function swap_window(direction)
-	local initial = hl.get_active_window()
+	local prev = hl.get_active_window()
+	if prev == nil then return end
 
-	if initial == nil then return end
-
-	local initial_pos = initial.at
+	local prev_x, prev_y = prev.at.x, prev.at.y
 
 	dispatch(window.swap({ direction = direction }))
-	local after = hl.get_active_window()
 
-	if after == nil then return end
+	local cur = hl.get_active_window()
+	if cur == nil then return end
 
-	local after_pos = after.at
-
-	local swapped = after.address == initial.address
-		and (after_pos.x ~= initial_pos.x or after_pos.y ~= initial_pos.y)
+	local cur_x, cur_y = cur.at.x, cur.at.y
+	local swapped = cur_x ~= prev_x or cur_y ~= prev_y
 
 	if not swapped then
 		if direction == "left" then
