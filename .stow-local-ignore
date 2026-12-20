@@ -6,3 +6,4 @@
 .*\.png
 .gitignore
 stylua.toml
+taplo.toml
