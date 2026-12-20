@@ -3,28 +3,28 @@ import = ["~/.config/alacritty/themes/kanagawa_wave.toml"]
 ipc_socket = false
 
 [window]
-decorations = "None"
-opacity = 0.8
 blur = true
-padding = { x = 12, y = 8 }
+decorations = "None"
 dynamic_padding = false
 dynamic_title = false
+opacity = 0.9
+padding = { x = 12, y = 8 }
 
 [scrolling]
 history = 10000
 multiplier = 2
 
 [font]
-size = 14
-normal = { family = "CaskaydiaMono Nerd Font", style = "Medium" }
 bold = { family = "CaskaydiaMono Nerd Font", style = "SemiBold" }
+normal = { family = "CaskaydiaMono Nerd Font", style = "Medium" }
+size = 14
 
 [selection]
 save_to_clipboard = true
 
 [cursor]
-style = { shape = "Beam", blinking = "On" }
 blink_interval = 500
+style = { shape = "Beam", blinking = "On" }
 
 [mouse]
 hide_when_typing = true
