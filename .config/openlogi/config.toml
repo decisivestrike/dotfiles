@@ -1,0 +1,19 @@
+schema_version = 11
+selected_device = "receiver:1326e8dc54ea630c:slot:2"
+
+[devices."receiver:1326e8dc54ea630c:slot:2"]
+dpi = 800
+invert_scroll = true
+scroll_resolution = "low"
+
+[devices."receiver:1326e8dc54ea630c:slot:2".smartshift]
+auto_disengage = 30
+mode = "ratchet"
+tunable_torque = 60
+
+[devices."receiver:1326e8dc54ea630c:slot:2".bindings]
+DpiToggle = "ToggleSmartShift"
+
+[devices."receiver:1326e8dc54ea630c:slot:2".bindings.GestureButton]
+Left = { CustomShortcut = "Super+PageDown" }
+Right = { CustomShortcut = "Super+PageUp" }
