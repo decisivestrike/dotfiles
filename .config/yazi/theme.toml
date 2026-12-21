@@ -1,0 +1,179 @@
+#:schema https://yazi-rs.github.io/schemas/theme.json
+
+## Color palette
+## Check https://github.com/rebelot/kanagawa.nvim for more details
+# sumiInk0      "#16161d" dark bg
+# sumiInk3      "#1f1f28" bg
+# sumiInk4      "#2a2a37"
+# sumiInk6      "#54546d"
+# fujiWhite     "#dcd7ba" fg
+# oldWhite      "#c8c093" dark fg
+# fujiGray      "#727169"
+# peachRed      "#ff5d62"
+# autumnRed     "#c34043"
+# crystalBlue   "#7e9cd8"
+# waveRed       "#e46876"
+# carpYellow    "#e6c384"
+# springGreen   "#98bb6c"
+# autumnGreen   "#76946a"
+# oniViolet     "#957fb8"
+# waveAqua1     "#6a9589"
+# surimiOrange  "#ffa066"
+# waveAqua2     "#7aa89f"
+
+[mgr]
+marker_copied = { fg = "#98bb6c", bg = "#98bb6c" }
+marker_cut = { fg = "#e46876", bg = "#e46876" }
+marker_marked = { fg = "#957fb8", bg = "#957fb8" }
+marker_selected = { fg = "#ffa066", bg = "#ffa066" }
+
+cwd = { fg = "#e6c384" }
+
+find_keyword = { fg = "#ffa066", bg = "#1f1f28" }
+find_position = {}
+
+count_copied = { fg = "#1f1f28", bg = "#98bb6c" }
+count_cut = { fg = "#1f1f28", bg = "#e46876" }
+count_selected = { fg = "#1f1f28", bg = "#ffa066" }
+
+border_style = { fg = "#dcd7ba" }
+border_symbol = "│"
+
+[indicator]
+current = { reversed = true }
+parent = { reversed = true }
+preview = { reversed = true }
+
+[tabs]
+active = { fg = "#1f1f28", bg = "#7e9cd8" }
+inactive = { fg = "#7e9cd8", bg = "#2a2a37" }
+
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+
+[mode]
+normal_alt = { fg = "#7e9cd8", bg = "#2a2a37" }
+normal_main = { fg = "#1f1f28", bg = "#7e9cd8" }
+select_alt = { fg = "#957fb8", bg = "#2a2a37" }
+select_main = { fg = "#1f1f28", bg = "#957fb8" }
+unset_alt = { fg = "#e6c384", bg = "#2a2a37" }
+unset_main = { fg = "#1f1f28", bg = "#e6c384" }
+
+
+[status]
+overall = { fg = "#c8c093", bg = "#16161d" }
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+progress_error = { fg = "#2a2a37", bg = "#1f1f28" }
+progress_label = { fg = "#7e9cd8", bold = true }
+progress_normal = { fg = "#2a2a37", bg = "#1f1f28" }
+
+perm_exec = { fg = "#7aa89f" }
+perm_read = { fg = "#e6c384" }
+perm_sep = { fg = "#957fb8" }
+perm_type = { fg = "#98bb6c" }
+perm_write = { fg = "#ff5d62" }
+
+
+[pick]
+active = { fg = "#957fb8", bold = true }
+border = { fg = "#7fb4ca" }
+inactive = {}
+
+[input]
+border = { fg = "#7fb4ca" }
+selected = { reversed = true }
+title = {}
+value = {}
+
+[cmp]
+active = { reversed = true }
+border = { fg = "#7fb4ca" }
+inactive = {}
+
+[tasks]
+border = { fg = "#7fb4ca" }
+hovered = { fg = "#957fb8" }
+title = {}
+
+[which]
+cand = { fg = "#7e9cd8" }
+cols = 2
+desc = { fg = "#54546d" }
+mask = { bg = "#16161d" }
+rest = { fg = "#727169" }
+separator = " - "
+separator_style = { fg = "#727169" }
+
+[help]
+action = {}
+border = { fg = "#dcd7ba" }
+chord = { fg = "#7aa89f" }
+hovered = { reversed = true, bold = true }
+
+[notify]
+title_error = { fg = "#ff5d62" }
+title_info = { fg = "#98bb6c" }
+title_warn = { fg = "#e6c384" }
+
+[filetype]
+rules = [
+    # images
+    { mime = "image/*", fg = "#e6c384" },
+
+    # media
+    { mime = "{audio,video}/*", fg = "#957fb8" },
+
+    # archives
+    { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#e46876" },
+
+    # documents
+    { mime = "application/{pdf,doc,rtf,vnd.*}", fg = "#6a9589" },
+
+    # broken links
+    { url = "*", is = "orphan", fg = "#c34043" },
+
+    # executables
+    { url = "*", is = "exec", fg = "#76946a" },
+
+    # fallback
+    { url = "*", fg = "#dcd7ba" },
+    { url = "*/", fg = "#7e9cd8" },
+]
+
+[icon]
+conds = [
+    # Special files
+    { if = "orphan", text = "", fg = "#c34043" },
+    { if = "link", text = "", fg = "#727169" },
+    { if = "block", text = "", fg = "#e6c384" },
+    { if = "char", text = "", fg = "#e6c384" },
+    { if = "fifo", text = "", fg = "#e6c384" },
+    { if = "sock", text = "", fg = "#e6c384" },
+    { if = "sticky", text = "", fg = "#e6c384" },
+    { if = "dummy", text = "", fg = "#c34043" },
+
+    # Fallback
+    { if = "dir & hovered", text = "", fg = "#7e9cd8" },
+    { if = "dir", text = "", fg = "#7e9cd8" },
+    { if = "exec", text = "", fg = "#76946a" },
+    { if = "!dir", text = "", fg = "#dcd7ba" },
+]
+dirs = [
+    { name = ".config", text = "", fg = "#ffa066" },
+    { name = ".git", text = "", fg = "#7aa89f" },
+    { name = ".github", text = "", fg = "#7aa89f" },
+    { name = ".npm", text = "", fg = "#7e9cd8" },
+    { name = "Desktop", text = "", fg = "#6a9589" },
+    { name = "Development", text = "", fg = "#6a9589" },
+    { name = "Documents", text = "", fg = "#6a9589" },
+    { name = "Downloads", text = "", fg = "#6a9589" },
+    { name = "Library", text = "", fg = "#6a9589" },
+    { name = "Movies", text = "", fg = "#6a9589" },
+    { name = "Music", text = "", fg = "#6a9589" },
+    { name = "Pictures", text = "", fg = "#6a9589" },
+    { name = "Public", text = "", fg = "#6a9589" },
+    { name = "Videos", text = "", fg = "#6a9589" },
+]

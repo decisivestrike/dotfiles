@@ -1,14 +1,37 @@
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+
 [mgr]
 ratio = [3, 4, 5]
-sort_by = "alphabetical"
-sort_dir_first = true
 show_hidden = true
 show_symlink = true
+sort_by = "alphabetical"
+sort_dir_first = true
+sort_sensitive = false
+
+[preview]
+wrap = "no"
 
 [opener]
-open = [{ run = "xdg-open %s1", desc = "Open" }]
-play = [{ run = "mpv %s", orphan = true }]
-edit = [{ run = "nvim %s", block = true, desc = "neovim" }]
+download = [
+    { run = "ya emit download --open %S", desc = "Download and open" },
+    { run = "ya emit download %S", desc = "Download" },
+]
+edit = [
+    { run = "nvim %s", block = true, desc = "neovim" },
+]
+extract = [
+    { run = "ya pub extract --list %s", desc = "Extract here" },
+]
+open = [
+    { run = "xdg-open %s1", desc = "Open" },
+]
+play = [
+    { run = "mpv %s", orphan = true },
+]
+trash = [
+    { run = "ya pub trash-restore --list %S", desc = "Restore selected files" },
+    { run = "ya pub trash-empty --list %S", desc = "Empty trash bin" },
+]
 view = [{ run = "eog %s", orphan = true, desc = "eye of gnome" }]
 
 [open]
