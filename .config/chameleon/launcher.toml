@@ -1,12 +1,11 @@
-searchbar_placeholder = "Search..."
 providers = ["applications", "wallpapers"]
+searchbar_placeholder = "Search..."
 
 [applications]
-terminal_cmd = "alacritty -e"
 detach = false
+terminal_cmd = "kitty"
 
 [wallpapers]
-path = "/home/inqlog/Pictures/backgrounds/0-favorite"
 change_command = """
 awww img --transition-fps 120 \
   --transition-type center \
@@ -15,6 +14,7 @@ awww img --transition-fps 120 \
   --transition-bezier 0.42,0.0,1.0,1.0 \
   {{image}}
 """
+path = "/home/inqlog/Pictures/backgrounds/0-favorite"
 
 matugen = true
 matugen_flags = [
