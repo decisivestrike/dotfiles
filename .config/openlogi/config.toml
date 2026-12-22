@@ -1,19 +1,130 @@
 schema_version = 11
-selected_device = "receiver:1326e8dc54ea630c:slot:2"
+selected_device = "serial:2428zb61c3l8"
 
-[devices."receiver:1326e8dc54ea630c:slot:2"]
+[devices."serial:2428zb61c3l8"]
 dpi = 800
-invert_scroll = true
 scroll_resolution = "low"
 
-[devices."receiver:1326e8dc54ea630c:slot:2".smartshift]
+[app_settings]
+animate_desktop_switch = true
+app_icon = "openlogi"
+appearance = "system"
+asset_source = "automatic"
+auto_download_assets = true
+auto_install_updates = false
+capture_mouse_events = true
+check_for_updates = false
+device_view_mode = "list"
+language = "en"
+launch_at_login = true
+lock_key_notifications = true
+low_battery_notifications = true
+mouse_profile_target = "pointer"
+show_in_menu_bar = true
+smooth_scroll = false
+theme_dark = "Alduin"
+theme_light = "Flexoki Light"
+thumbwheel_sensitivity = 14
+ui_radius = 12
+ui_scale = "normal"
+update_prompt_seen = true
+vertical_scroll_sensitivity = 14
+
+[devices."serial:2428zb61c3l8".identity]
+codename = "MX Master 3S"
+display_name = "MX Master 3S"
+kind = "mouse"
+
+[app_settings.momentum_scrolling]
+enabled = false
+glide_ms = 400
+glide_shape = "smooth"
+max_glide_speed = 8000
+pixels_per_notch = 28
+repeat_boost = 135
+
+[devices."serial:2428zb61c3l8".identity.model_info]
+entity_count = 3
+extended_model_id = 0
+model_ids = [
+    45108,
+    0,
+    0,
+]
+unit_id = [
+    0,
+    0,
+    0,
+    0,
+]
+
+[devices."serial:2428zb61c3l8".identity.model_info.transports]
+bluetooth = false
+btle = true
+equad = false
+usb = false
+
+[devices."serial:2428zb61c3l8".identity.capabilities]
+backlight = false
+button_spy = false
+buttons = true
+disable_keys = false
+dpi_gestures = true
+easy_switch = true
+fn_lock = false
+force_sensing = false
+haptic_feedback = false
+haptic_panel = false
+hires_wheel = true
+lighting = false
+onboard_profiles = false
+os_layout = false
+pointer = true
+pointer_scaling = false
+report_rate = false
+scroll_inversion = true
+sidetone = false
+thumbwheel = true
+virtual_thumbwheel = false
+
+[devices."serial:2428zb61c3l8".links."receiver:1326e8dc54ea630c:slot:2".capabilities]
+backlight = false
+button_spy = false
+buttons = true
+disable_keys = false
+dpi_gestures = true
+easy_switch = true
+fn_lock = false
+force_sensing = false
+haptic_feedback = false
+haptic_panel = false
+hires_wheel = true
+lighting = false
+onboard_profiles = false
+os_layout = false
+pointer = true
+pointer_scaling = false
+report_rate = false
+scroll_inversion = true
+sidetone = false
+thumbwheel = true
+virtual_thumbwheel = false
+
+[devices."serial:2428zb61c3l8".links."receiver:1326e8dc54ea630c:slot:2".overrides]
+invert_scroll = true
+
+[devices."serial:2428zb61c3l8".bindings]
+DpiToggle = "ToggleSmartShift"
+
+[devices."serial:2428zb61c3l8".bindings.GestureButton.Left]
+CustomShortcut = "Super+PageDown"
+
+[devices."serial:2428zb61c3l8".bindings.GestureButton.Right]
+CustomShortcut = "Super+PageUp"
+
+[devices."serial:2428zb61c3l8".smartshift]
 auto_disengage = 30
 mode = "ratchet"
 tunable_torque = 60
 
-[devices."receiver:1326e8dc54ea630c:slot:2".bindings]
-DpiToggle = "ToggleSmartShift"
-
-[devices."receiver:1326e8dc54ea630c:slot:2".bindings.GestureButton]
-Left = { CustomShortcut = "Super+PageDown" }
-Right = { CustomShortcut = "Super+PageUp" }
+[keyboard]
