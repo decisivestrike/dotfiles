@@ -36,7 +36,7 @@ count_copied = { fg = "#1f1f28", bg = "#98bb6c" }
 count_cut = { fg = "#1f1f28", bg = "#e46876" }
 count_selected = { fg = "#1f1f28", bg = "#ffa066" }
 
-border_style = { fg = "#dcd7ba" }
+border_style = { fg = "#51524d" }
 border_symbol = "│"
 
 [indicator]
