@@ -9,8 +9,8 @@ export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 export STARSHIP_CONFIG="$ZDOTDIR/starship.toml"
 
 # Editor
-export EDITOR="helix"
-export VISUAL="helix"
+export EDITOR="nvim"
+export VISUAL="nvim"
 
 # Pager
 if command -v bat >/dev/null 2>&1; then
