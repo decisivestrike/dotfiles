@@ -69,7 +69,8 @@
     {
       "type": "monitor",
       "key": " ",
-      "keyColor": "1"
+      "keyColor": "1",
+      "format": "{2}x{3} px @ {11} Hz"
     }
   ]
 }
