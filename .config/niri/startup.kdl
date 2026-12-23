@@ -1,0 +1,3 @@
+spawn-at-startup "awww-daemon"
+
+spawn-sh-at-startup "chameleon-launcher -s ~/.config/chameleon/themes/material.css"
